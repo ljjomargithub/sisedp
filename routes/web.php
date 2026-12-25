@@ -9,3 +9,7 @@ Route::get('/', function () {
 Route::get('/test', function () {
     echo "test";
 });
+
+Route::get('/another-test', function () {
+    echo "test";
+});
