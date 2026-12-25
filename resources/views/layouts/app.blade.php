@@ -1073,6 +1073,6 @@
     <script src="{{ asset('assets/js/analytics.js') }}"></script>
     <script src="{{ asset('assets/js/pages/dashboards_index.js') }}"></script>
 
-
+ 
 </body>
 </html>
