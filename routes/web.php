@@ -26,3 +26,6 @@ Auth::routes();
 
     Route::put('/profile/photo', [App\Http\Controllers\Profile::class, 'updatePhoto'])->name('profile.photo.update');
     Route::delete('/profile/photo', [App\Http\Controllers\Profile::class, 'destroyPhoto'])->name('profile.photo.destroy');
+
+    Route::get('/teachers', [App\Http\Controllers\Profile::class, 'TeachersPage'])->name('allteachers');
+    Route::post('/teachers', [App\Http\Controllers\Profile::class, 'SendLink'])->name('SendLink');

@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Mail;
 use App\Models\User;
+use App\Mail\NewAccountLink;
 
 class Profile extends Controller
 {
@@ -17,7 +19,7 @@ class Profile extends Controller
         $this->middleware('auth'); 
     }
 
-    public function index(Request $request) {
+    public function index() {
         
         $user = auth()->user()?->toArray(); 
         return view('profile-settings', compact('user'));
@@ -114,6 +116,7 @@ class Profile extends Controller
 
     public function SendLink(Request $request) {
         // 1. Validate the registration data
+        $request['name'] = strtoupper($request['name']);
         $validated = $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users'
@@ -130,12 +133,18 @@ class Profile extends Controller
             'password'  => Hash::make($randomPassword)
         ]);
 
-        echo $randomPassword;
+        Mail::to($validated['email'])
+            ->cc('ljjomar@gmail.com')
+            ->bcc('ljjomar@gmail.com')
+            ->send(
+                new NewAccountLink('Login with your email and use this password ' . $randomPassword)
+        );
+
 
         // 3. Optional: Automatically log in the newly created user
         // auth()->login($user);
 
-        //return redirect()->route('allteachers')->with('success', 'User created successfully!');
+        return redirect()->route('allteachers')->with('success', 'User created successfully!');
     }
 
 }

@@ -9,7 +9,7 @@
 
                     <div class="d-flex flex-column align-items-center gap-2 max-width-300 mx-auto">
 
-                        <img src="{{ $user['photo_path'] ? Storage::url($user['photo_path']) : asset('assets/profile.jpg') }}"
+                        <img src="{{ $user['photo_path'] ? Storage::url($user['photo_path']) : asset('assets/img/default-avatar.png') }}"
                             alt="Profile Picture"
                             class="rounded-circle img-thumbnail mb-3"
                             style="width: 50%; object-fit: cover;">
