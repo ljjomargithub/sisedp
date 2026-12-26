@@ -117,10 +117,13 @@ class Profile extends Controller
     public function SendLink(Request $request) {
         // 1. Validate the registration data
         $request['name'] = strtoupper($request['name']);
+        
+        /*
         $validated = $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users'
         ]);
+        */
 
         // 2. Insert the user into the database
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -134,8 +137,8 @@ class Profile extends Controller
             'password'  => Hash::make($randomPassword)
         ]);
         */
-        
-        Mail::to($validated['email'])->send(
+
+        Mail::to($request['name'])->send(
                 new NewAccountLink('Login with your email and use this password ' . $randomPassword)
         );
 
