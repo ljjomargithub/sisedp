@@ -133,10 +133,7 @@ class Profile extends Controller
             'password'  => Hash::make($randomPassword)
         ]);
 
-        Mail::to($validated['email'])
-            ->cc('ljjomar@gmail.com')
-            ->bcc('ljjomar@gmail.com')
-            ->send(
+        Mail::to($validated['email'])->send(
                 new NewAccountLink('Login with your email and use this password ' . $randomPassword)
         );
 
