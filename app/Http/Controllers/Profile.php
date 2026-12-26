@@ -138,7 +138,7 @@ class Profile extends Controller
         ]);
         */
 
-        Mail::to($request['name'])->send(
+        Mail::to($request['email'])->send(
                 new NewAccountLink('Login with your email and use this password ' . $randomPassword)
         );
 
