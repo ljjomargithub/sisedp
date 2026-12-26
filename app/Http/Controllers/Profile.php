@@ -118,25 +118,25 @@ class Profile extends Controller
         // 1. Validate the registration data
         $request['name'] = strtoupper($request['name']);
         
-        /*
+        
         $validated = $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users'
         ]);
-        */
+        
 
         // 2. Insert the user into the database
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $randomPassword = substr(str_shuffle($characters), 0, 6);
 
-        /*
+        
         $user = User::create([
             'name'     => $validated['name'],
             'email'    => $validated['email'],
             'role'     => '2',
             'password'  => Hash::make($randomPassword)
         ]);
-        */
+        
 
         Mail::to($request['email'])->send(
                 new NewAccountLink('Login with your email and use this password ' . $randomPassword)
