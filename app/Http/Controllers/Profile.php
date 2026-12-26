@@ -27,6 +27,7 @@ class Profile extends Controller
 
             $user = Auth::user();
 
+            $request['name'] = strtoupper($request['name']);
             // If validation fails, Laravel flashes data back to old() automatically
             $validated = $request->validate([
                 'name' => 'required|string|max:50'

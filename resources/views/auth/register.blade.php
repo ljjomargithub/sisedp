@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.nolayout')
 
 @section('content')
 <div class="container">

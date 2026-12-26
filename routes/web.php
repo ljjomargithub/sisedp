@@ -21,3 +21,8 @@ Auth::routes();
     
     Route::get('/profile', [App\Http\Controllers\Profile::class, 'index'])->name('profile');
     Route::post('/profile', [App\Http\Controllers\Profile::class, 'update'])->name('profile.update');
+
+    Route::post('/password-update', [App\Http\Controllers\Profile::class, 'UpdatePassword'])->name('profile.PassUpdate');
+
+    Route::put('/profile/photo', [App\Http\Controllers\Profile::class, 'updatePhoto'])->name('profile.photo.update');
+    Route::delete('/profile/photo', [App\Http\Controllers\Profile::class, 'destroyPhoto'])->name('profile.photo.destroy');
