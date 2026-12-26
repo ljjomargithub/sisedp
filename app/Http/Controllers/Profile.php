@@ -126,13 +126,15 @@ class Profile extends Controller
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $randomPassword = substr(str_shuffle($characters), 0, 6);
 
+        /*
         $user = User::create([
             'name'     => $validated['name'],
             'email'    => $validated['email'],
             'role'     => '2',
             'password'  => Hash::make($randomPassword)
         ]);
-
+        */
+        
         Mail::to($validated['email'])->send(
                 new NewAccountLink('Login with your email and use this password ' . $randomPassword)
         );
