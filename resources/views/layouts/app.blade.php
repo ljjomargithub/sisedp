@@ -89,7 +89,7 @@
                                 </a>
                             </li>
                             <li class="sidenav-item">
-                                <a href="bui_badges.html" class="sidenav-link">
+                                <a href="{{ route('allstudents') }}" class="sidenav-link">
                                     <div>Students</div>
                                 </a>
                             </li>

@@ -3,11 +3,8 @@
 @section('content')
 
 
-<div class="container-fluid px-4">
-    <h1 class="mt-4">Teachers</h1>
-    <ol class="breadcrumb mb-4">
-        <li class="breadcrumb-item active"></li>
-    </ol>
+<div class="container-fluid flex-grow-1 container-p-y">
+    <h4 class="font-weight-bold py-3 mb-0">Teachers</h4>
     
     <div class="row">
         <div class="col-lg-4">
@@ -43,8 +40,7 @@
         
     <div class="col-lg-8">
 
-
-<div class="container">
+ 
   
   <!-- Table Container Card -->
   <div class="card border-1">
@@ -88,8 +84,7 @@
       </table>
     </div>
      </div>
-  </div>
-</div>
+  </div> 
 
 
 

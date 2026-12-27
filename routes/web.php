@@ -29,3 +29,6 @@ Auth::routes();
 
     Route::get('/teachers', [App\Http\Controllers\Profile::class, 'TeachersPage'])->name('allteachers');
     Route::post('/teachers', [App\Http\Controllers\Profile::class, 'SendLink'])->name('SendLink');
+
+    Route::get('/students', [App\Http\Controllers\Student::class, 'index'])->name('allstudents');
+
