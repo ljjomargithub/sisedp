@@ -38,7 +38,7 @@ Route::middleware(['auth', 'role:1'])->group(function () {
 
 Route::middleware(['auth', 'role:1,2'])->group(function () {
     Route::get('/teachers', [App\Http\Controllers\Profile::class, 'TeachersPage'])->name('allteachers');
-});
+}); 
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');  
 Route::get('/profile', [App\Http\Controllers\Profile::class, 'index'])->name('profile');
