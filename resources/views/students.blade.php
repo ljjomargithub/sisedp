@@ -73,7 +73,7 @@
         </div>
 
 
-        <div class="col-lg-7">
+  <div class="col-lg-7">
 
 
  

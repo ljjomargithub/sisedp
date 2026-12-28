@@ -59,6 +59,8 @@ class EnrollmentMasterController extends Controller
                 'email' => Str::random(10) . '@example.com',
                 'password' => "sametoall",
                 'role' => 3,
+                'currentaddress' => $request['currentaddress'],
+                'gender' => $request['gender']
                 
             ]
         );

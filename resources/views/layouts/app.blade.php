@@ -68,65 +68,51 @@
                 <!-- Links -->
                 <ul class="sidenav-inner py-1">
 
-                    <!-- Dashboards -->
-                    <li class="sidenav-item active">
-                        <a href="{{ url('/home') }}" class="sidenav-link">
-                            <i class="sidenav-icon feather icon-home"></i>
-                            <div>Dashboards</div>
-                        </a>
-                    </li>
+                     
+                        <li class="sidenav-item active">
+                            <a href="{{ url('/home') }}" class="sidenav-link">
+                                <i class="sidenav-icon feather icon-home"></i>
+                                <div>Dashboards</div>
+                            </a>
+                        </li> 
 
-                    @if($user['role'] == "1")
-                         <li class="sidenav-item">
-                        <a href="javascript:" class="sidenav-link sidenav-toggle">
-                            <i class="sidenav-icon feather icon-users"></i>
-                            <div>Users</div>
-                        </a>
-                        <ul class="sidenav-menu">
-                            <li class="sidenav-item">
-                                <a href="{{ route('allteachers') }}" class="sidenav-link">
-                                    <div>Teachers</div>
-                                </a>
-                            </li>
-                            <li class="sidenav-item">
-                                <a href="{{ route('allstudents') }}" class="sidenav-link">
-                                    <div>Students</div>
-                                </a>
-                            </li>
-                             
-                        </ul>
-                    </li>
+                     @if($user['role'] == "1" or $user['role'] == "2")
+                        <li class="sidenav-item">
+                            <a href="{{ route('allteachers') }}" class="sidenav-link">
+                                <i class="sidenav-icon feather icon-users"></i>
+                                <div>Teachers</div>
+                            </a>
+                        </li>
                     @endif
-                    <!-- Layouts -->
-                    <li class="sidenav-divider mb-1"></li>
-                     <li class="sidenav-item">
-                        <a href="typography.html" class="sidenav-link">
-                            <i class="sidenav-icon feather icon-type"></i>
-                            <div>Typography</div>
-                        </a>
-                    </li>
+                    
+                    @if($user['role'] == "1")
+                        <li class="sidenav-item">
+                            <a href="{{ route('allstudents') }}" class="sidenav-link">
+                                <i class="sidenav-icon feather icon-users"></i>
+                                <div>Students</div>
+                            </a>
+                        </li>
+                    @endif
 
-                    <!-- UI elements -->
-                    <li class="sidenav-item">
-                        <a href="javascript:" class="sidenav-link sidenav-toggle">
-                            <i class="sidenav-icon feather icon-box"></i>
-                            <div>UI components</div>
-                        </a>
-                        <ul class="sidenav-menu">
-                            <li class="sidenav-item">
-                                <a href="bui_alert.html" class="sidenav-link">
-                                    <div>Alerts</div>
-                                </a>
-                            </li>
-                            <li class="sidenav-item">
-                                <a href="bui_badges.html" class="sidenav-link">
-                                    <div>Badges</div>
-                                </a>
-                            </li>
-                             
-                        </ul>
-                    </li>
+                    @if(($user['id'] == "1") and $user['role'] == "1")
+                        <li class="sidenav-item">
+                            <a href="{{ route('students.ojt') }}" class="sidenav-link">
+                                <i class="sidenav-icon feather icon-bookmark"></i>
+                                <div>OJT</div>
+                            </a>
+                        </li>
+                    @endif
 
+                    @if($user['role'] == "3")
+                        <li class="sidenav-item">
+                            <a href="{{ route('ojt') }}" class="sidenav-link">
+                                <i class="sidenav-icon feather icon-bookmark"></i>
+                                <div>On-The-Job Training</div>
+                            </a>
+                        </li>
+                    @endif
+
+                   
                   
                      
                 </ul>

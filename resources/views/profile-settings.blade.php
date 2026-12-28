@@ -2,7 +2,12 @@
 @section('content')
     <div class="container-fluid flex-grow-1 container-p-y">
         <h4 class="font-weight-bold py-3 mb-0">Account Settings</h4>
-
+        <div class="text-muted small mt-0 mb-4 d-block breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href=""><i class="feather icon-home"></i></a></li>
+                <li class="breadcrumb-item"><a href="{{ route('profile') }}">Account Settings</a></li>
+            </ol>
+        </div>
         <div class="row">
             <div class="col-lg-4">
                 <div class="demo-vertical-spacing-sm bg-white rounded p-4 mb-4 clearfix text-center">
@@ -23,7 +28,7 @@
                             <!-- Action Buttons Layout -->
                             <div class="d-flex justify-content-center gap-2 max-width-300 mx-auto">
                                 
-                                <form action="{{ route('profile.photo.destroy') }}" method="POST" class="d-inline">
+                                <form action="{{ route('profile.photo.destroy') }}" method="POST" class="d-inline mr-1">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-outline-danger btn-sm px-3" onclick="return confirm('Are you sure you want to delete your profile photo?')">

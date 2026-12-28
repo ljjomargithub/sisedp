@@ -40,6 +40,26 @@ $(function() {
   }
 });
 
+document.querySelectorAll('.accordion-header').forEach(button => {
+  button.addEventListener('click', () => {
+    const currentItem = button.parentElement;
+    const isOpen = currentItem.classList.contains('active');
+
+    // OPTIONAL: Uncomment the block below to close other items when one opens
+    /*
+    document.querySelectorAll('.accordion-item').forEach(item => {
+      item.classList.remove('active');
+      item.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+    });
+    */
+
+    // Toggle the clicked item
+    currentItem.classList.toggle('active', !isOpen);
+    button.setAttribute('aria-expanded', String(!isOpen));
+  });
+});
+
+
 /*
 $('body').append('' +
     '<div class="fixed-button active">' + '<a href="https://codedthemes.com/item/empire-bootstrap-admin-template/" target="_blank" class="btn btn-md btn-primary">' + '<i class="fa fa-shopping-cart" aria-hidden="true"></i> Buy now' +

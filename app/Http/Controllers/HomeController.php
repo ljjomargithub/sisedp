@@ -22,7 +22,13 @@ class HomeController extends Controller
     public function index()
     {
         $user = auth()->user()?->toArray();
-        return view('home', compact('user'));
+
+        if($user['role'] == "3") {
+            return view('student-dashboard', compact('user'));
+        } else {
+            return view('home', compact('user'));
+        }
+        
     }
  
 }
