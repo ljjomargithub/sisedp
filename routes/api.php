@@ -8,6 +8,8 @@ use App\Http\Controllers\API\AuthController;
 // Public route
 Route::post('/login', [AuthController::class, 'login']);
 
+ 
+
 // Protected routes
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -15,9 +17,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/user', [AuthController::class, 'me']);
 
+    
     Route::apiResource(
         'enrollmentmaster',
         EnrollmentMasterController::class
     );
 
+    
 });

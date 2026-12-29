@@ -30,9 +30,9 @@ class Student extends Controller
     }
 
     public function ojtform() {
-        
+
         $user = auth()->user()?->toArray();
-        
+
         $ojtData = Ojt::where('studentid', auth()->user()->edpid)->first()?->toArray();
         
         $ojtData['currentaddress'] = empty($ojtData['currentaddress'])
@@ -40,13 +40,11 @@ class Student extends Controller
                                     : ($ojtData['currentaddress'] ?? '');
         
         $ojtData['fullname'] = auth()->user()->name;
-        
         return view('student-ojt', compact('user','ojtData'));
 
     }
 
-    public function exportOJTMOA(Request $request)
-    {
+    public function exportOJTMOA(Request $request) {
 
         $ojtData = Ojt::where('studentid', auth()->user()->edpid)
                         ->first()?->toArray() ?? [];
@@ -100,6 +98,17 @@ class Student extends Controller
 
         $validated['messgracc'] = strtolower($validated['messgracc']);
 
+        $program = User::query()
+                ->join('enrollmentmaster', 'users.edpid', '=', 'enrollmentmaster.studentnumber')
+                ->where('users.id', auth()->id())
+                ->select('enrollmentmaster.program'); 
+
+        
+        $validated['program'] = $program->value('enrollmentmaster.program');
+        $validated['semay'] = config('sis.sem') . config('sis.acyr');
+        
+         
+        
         Ojt::updateOrCreate(
             [
                 'studentid' => auth()->user()->edpid
@@ -108,7 +117,7 @@ class Student extends Controller
         );
 
         return redirect()->back()->with('success', 'OJT record successfully saved!');
-
+        
     }
 
     public function ojtlist() {

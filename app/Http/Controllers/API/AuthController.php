@@ -26,7 +26,7 @@ class AuthController extends Controller
             ], 401);
         }
 
-        $token = $user->createToken('api-token')->plainTextToken;
+        $token = $user->createToken('edpserver')->plainTextToken;
 
         return response()->json([
             'message' => 'Login successful.',

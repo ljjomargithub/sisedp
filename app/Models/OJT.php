@@ -23,6 +23,7 @@ class OJT extends Model
        'guardian',
        'messgracc',
        'studentid',
-       'semay'
+       'semay',
+       'program'
     ];
 }

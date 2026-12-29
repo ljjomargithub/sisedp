@@ -7,6 +7,8 @@ use App\Models\EnrollmentMaster;
 use app\models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Mail\NewAccountLink;
+use Illuminate\Support\Facades\Mail;
 
 class EnrollmentMasterController extends Controller
 {
@@ -15,15 +17,19 @@ class EnrollmentMasterController extends Controller
      */
     public function index()
     {
+           
         return response()->json(
             EnrollmentMaster::all(),
             200
         );
+         
     }
 
     /**
      * Store a newly created resource in storage.
      */
+ 
+
     public function store(Request $request)
     {
          $validated = $request->validate([
@@ -33,7 +39,8 @@ class EnrollmentMasterController extends Controller
             'acadyear'      => 'required|string|max:255',
             'program'       => 'required|string|max:255',
             'yearsec'       => 'required|string|max:255',
-            'name'       => 'required|string|max:255' 
+            'name'          => 'required|string|max:255',
+            'emailaddress'  => 'required|string|max:255'
         ]);
 
         $enrollment = EnrollmentMaster::updateOrCreate(
@@ -49,72 +56,34 @@ class EnrollmentMasterController extends Controller
             ]
         );
 
-        $user = User::updateOrCreate(
-            [
-                'edpid' => $validated['studentnumber']
-            ],
-            [
+        if ( ! User::where('edpid', $validated['studentnumber'])->exists()) {
+            
+            $randomPassword = substr(str_shuffle('123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'), 0, 6);
 
-                'name' => $validated['name'],
-                'email' => Str::random(10) . '@example.com',
-                'password' => "sametoall",
-                'role' => 3,
-                'currentaddress' => $request['currentaddress'],
-                'gender' => $request['gender']
-                
-            ]
-        );
+            $user = User::updateOrCreate(
+                [
+                    'edpid' => $validated['studentnumber']
+                ],
+                [
 
-        /*
-        DB::table('enrollmentmaster')->updateOrCreate(
-            [
-                'enMasterid' => $validated['enMasterid']
-            ],
-            [
-                'acadyear' => $validated['acadyear'],
-                'semester' => $validated['semester'],
-                'program' => $validated['program'],
-                'studentnumber' => $validated['studentnumber'],
-                'yearsec' => $validated['yearsec'],
-                'updated_at' => now() 
-            ]
-        );
+                    'name' => $validated['name'],
+                    'email' => $validated['emailaddress'],
+                    'password' => $randomPassword,
+                    //'password' => 'sametoall',
+                    'role' => 3,
+                    'currentaddress' => $request['currentaddress'],
+                    'gender' => $request['gender']
+                    
+                ]
+            );
 
-       
-
-        $enMasterid = $validated['enMasterid'];
-
-        $data = [
-            'acadyear' => $validated['acadyear'],
-            'semester' => $validated['semester'],
-            'program' => $validated['program'],
-            'studentnumber' => $validated['studentnumber'],
-            'yearsec' => $validated['yearsec'],
-            'updated_at' => now()
-        ];
-
-        $exists = DB::table('enrollmentmaster')
-            ->where('enMasterid', $enMasterid)
-            ->exists();
-
-        if ($exists) {
-
-            DB::table('enrollmentmaster')
-                ->where('enMasterid', $enMasterid)
-                ->update($data);
-
-        } else {
-
-            $data['enMasterid'] = $enMasterid;
-            $data['created_at'] = now();
-
-            DB::table('enrollmentmaster')->insert($data);
+            Mail::to($validated['emailaddress'])->send(
+                new NewAccountLink('Login with your email and use this password ' . $randomPassword)
+            );
 
         }
 
-        */
-
-        //$enrollment = EnrollmentMaster::create($validated);
+        
 
         return response()->json([
             'message' => 'Enrollment created successfully.',
