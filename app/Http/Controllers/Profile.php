@@ -106,7 +106,7 @@ class Profile extends Controller
     public function TeachersPage() {
         
         $user = auth()->user()?->toArray();
-        $teachers = User::All();
+        $teachers = User::whereIn('role', [1, 2])->get();
         //$teachers = User::exceptMe()->orderBy('name', 'asc');
         //$teachers = User::exceptMe()->orderBy('name', 'asc')->paginate(10);
         //dd($teachers);
