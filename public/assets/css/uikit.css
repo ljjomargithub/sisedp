@@ -1072,3 +1072,43 @@
 	bottom: 50px;
 	opacity: 1
 }
+
+.wd110 {
+  width:110px
+}
+
+.maxminwd {
+  max-width: 68%;
+  min-width: 68%;
+}
+
+ 
+
+#teacherAccordion,
+#teacherAccordion .accordion-item,
+#teacherAccordion .accordion-item:first-of-type,
+#teacherAccordion .accordion-item:last-of-type 
+{
+  border:0;
+  border-radius: 0;
+}
+
+ 
+
+#teacherAccordion .accordion-button
+
+ {
+    border-radius: 0;
+    border:0!important;
+    
+}
+
+#teacherAccordion .accordion-body {
+  background-color:white;
+  padding:0;
+}
+
+#teacherAccordion .accordion-button {
+  padding:15px 10px;
+  padding-left:18px;
+}

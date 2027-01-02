@@ -28,7 +28,8 @@ class User extends Authenticatable
         'photo_path',
         'edpid',
         'gender',
-        'currentaddress'
+        'currentaddress',
+        'department'
     ];
 
     /**

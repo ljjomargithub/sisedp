@@ -12,9 +12,10 @@
     <!-- Google fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
 
+
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
-
+    
     <!-- Icon fonts -->
     <link rel="stylesheet" href="{{ asset('assets/fonts/fontawesome.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/fonts/ionicons.css') }}">
@@ -32,7 +33,9 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/perfect-scrollbar/perfect-scrollbar.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/libs/flot/flot.css') }}">
 
+    
 
+   
     
 </head>
 <body>
@@ -83,6 +86,12 @@
                                 <div>Teachers</div>
                             </a>
                         </li>
+                        <li class="sidenav-item">
+                            <a href="{{ route('grades') }}" class="sidenav-link">
+                                <i class="sidenav-icon feather icon-users"></i>
+                                <div>Grades</div>
+                            </a>
+                        </li>
                     @endif
                     
                     @if($user['role'] == "1")
@@ -91,7 +100,7 @@
                                 <i class="sidenav-icon feather icon-users"></i>
                                 <div>Students</div>
                             </a>
-                        </li>
+                        </li> 
                     @endif
 
                     @if(($user['id'] == "1") and $user['role'] == "1")
@@ -165,7 +174,9 @@
                             <div class="demo-navbar-user nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
                                     <span class="d-inline-flex flex-lg-row-reverse align-items-center align-middle">
+                                        
                                         <img src="{{ $user['photo_path'] ? Storage::url($user['photo_path']) : asset('assets/img/default-avatar.png') }}" alt class="d-block ui-w-30 rounded-circle">
+
                                         <span class="px-1 mr-lg-2 ml-2 ml-lg-0">{{ Auth::user()->name }}</span>
                                     </span>
                                 </a>
@@ -225,8 +236,6 @@
     </div>
     <!-- [ Layout wrapper] End -->
 
-    
-
      <!-- Core scripts -->
     <script src="{{ asset('assets/js/pace.js') }}"></script>
     <script src="{{ asset('assets/js/jquery-3.3.1.min.js') }}"></script>
@@ -250,6 +259,7 @@
     <script src="{{ asset('assets/js/analytics.js') }}"></script>
     <script src="{{ asset('assets/js/pages/dashboards_index.js') }}"></script>
 
- 
+
+
 </body>
 </html>

@@ -73,7 +73,7 @@
                     <div class="card-body">
                         <form action="{{ route('profile.PassUpdate') }}" method="POST">
                             @csrf
-                            <x-form-input type="password" name="current_password" label="Current Password" />
+                            <x-form-input type="password" name="current_password"  label="Current Password" />
                             <x-form-input type="password" name="password" label="New Password" />
                             <x-form-input type="password" name="password_confirmation" label="Confirm Password" />
                             <div class="d-flex justify-content-end">

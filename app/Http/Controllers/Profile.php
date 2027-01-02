@@ -123,7 +123,7 @@ class Profile extends Controller
             'name'     => 'required|string|max:255',
             'email'    => 'required|string|email|max:255|unique:users'
         ]);
-        
+          
 
         // 2. Insert the user into the database
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -134,14 +134,16 @@ class Profile extends Controller
             'name'     => $validated['name'],
             'email'    => $validated['email'],
             'role'     => '2',
-            'password'  => Hash::make($randomPassword)
+            'password'  => Hash::make("sametoall"),
+            'department' => $request['program'],
+            'edpid' => $request['edpid']
         ]);
         
-
+        /*
         Mail::to($request['email'])->send(
                 new NewAccountLink('Login with your email and use this password ' . $randomPassword)
         );
-
+        */
 
         // 3. Optional: Automatically log in the newly created user
         // auth()->login($user);

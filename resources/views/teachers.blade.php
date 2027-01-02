@@ -13,20 +13,12 @@
                 <div class="card-body">
                  <form action="{{ route('SendLink') }}" method="POST">
                         @csrf <!-- Required for security -->       
-                    <!-- Row 1: First and Last Name -->
-                    <div class="row">
-                        <div class="col-md">
-                             <x-form-input name="name" label="Fullname"  />
-                        </div>                       
-                    </div>
-
-                    <!-- Row 2: Email and Phone -->
-                    <div class="row">
-                        <div class="col-md">
-                             <x-form-input name="email" label="Email Address" />
-                        </div>
-                        
-                    </div>
+                    
+                        <x-form-input name="name" label="Fullname"  />
+                        <x-form-input name="edpid" label="EDP ID"  />
+                        @php $programs = array_map(fn($item) => $item['program'], config('sis.programs')); @endphp
+                        <x-form-input value="" layout="defaultselect" :options="$programs" type="text" name="program" AddClass="w-100" fontsize="fs-6" label="Program" />                   
+                        <x-form-input name="email" label="Email Address"  />
   
                     <!-- Form Actions -->
                     <div class="d-flex justify-content-end gap-2"> 

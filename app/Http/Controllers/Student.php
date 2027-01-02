@@ -107,8 +107,6 @@ class Student extends Controller
         $validated['program'] = $program->value('enrollmentmaster.program');
         $validated['semay'] = config('sis.sem') . config('sis.acyr');
         
-         
-        
         Ojt::updateOrCreate(
             [
                 'studentid' => auth()->user()->edpid
